@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sumit Sanyal — Excel automation, Power BI dashboards, VBA tools and custom bots. Based in Mumbai. Book a free call today.">
+<title>AutomateWithSumit — Excel & Automation Specialist, Mumbai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0a0a0a;
+    --bg2:       #111111;
+    --bg3:       #161616;
+    --border:    #222222;
+    --headline:  #f5f2ec;
+    --body:      #e8e4dc;
+    --secondary: #b8b4ac;
+    --muted:     #787470;
+    --gold:      #f5a623;
+    --green:     #00cc66;
+    --blue:      #7b8fff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 5%;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-size: 16px; font-weight: 700; color: var(--headline);
+    text-decoration: none; letter-spacing: -0.3px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 14px; text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--headline); }
+  .nav-cta {
+    background: var(--gold); color: #0a0a0a;
+    font-size: 13px; font-weight: 700;
+    padding: 8px 18px; border-radius: 6px;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    padding: 120px 5% 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-available {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,204,102,0.1);
+    border: 0.5px solid rgba(0,204,102,0.3);
+    color: var(--green);
+    font-size: 12px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px;
+    margin-bottom: 24px; letter-spacing: 0.04em;
+  }
+  .available-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero-h1 {
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 800;
+    color: var(--headline);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+  .hero-h1 .accent { color: var(--gold); }
+  .hero-sub {
+    font-size: 17px; color: var(--secondary);
+    line-height: 1.7; margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn-primary {
+    background: var(--gold); color: #0a0a0a;
+    font-size: 14px; font-weight: 700;
+    padding: 13px 26px; border-radius: 8px;
+    text-decoration: none; transition: opacity 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-secondary {
+    background: transparent; color: var(--headline);
+    font-size: 14px; font-weight: 600;
+    padding: 13px 26px; border-radius: 8px;
+    text-decoration: none; border: 0.5px solid var(--border);
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--muted); }
+  .hero-stats { display: flex; gap: 36px; }
+  .stat-num { font-size: 28px; font-weight: 800; color: var(--headline); letter-spacing: -0.5px; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* hero photo */
+  .hero-photo-wrap {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .hero-photo-ring {
+    width: 380px; height: 380px; border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-photo-ring::before {
+    content: '';
+    position: absolute; inset: -12px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(245,166,35,0.2);
+  }
+  .hero-photo {
+    width: 340px; height: 340px; border-radius: 50%;
+    object-fit: cover; object-position: top center;
+    border: 3px solid var(--bg3);
+  }
+  .hero-badge {
+    position: absolute; bottom: 20px; right: -10px;
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 10px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .badge-icon { font-size: 22px; }
+  .badge-label { font-size: 11px; color: var(--muted); }
+  .badge-value { font-size: 13px; font-weight: 700; color: var(--headline); }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 96px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+  }
+  .section-h2 {
+    font-size: clamp(28px, 3vw, 40px); font-weight: 800;
+    color: var(--headline); letter-spacing: -0.8px;
+    margin-bottom: 14px; line-height: 1.15;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--secondary);
+    max-width: 540px; line-height: 1.7; margin-bottom: 56px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--bg2); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service-card:hover { border-color: rgba(245,166,35,0.4); transform: translateY(-2px); }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+  .service-title {
+    font-size: 16px; font-weight: 700; color: var(--headline);
+    margin-bottom: 8px;
+  }
+  .service-desc {
+    font-size: 13px; color: var(--secondary); line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    color: var(--muted); border: 0.5px solid var(--border);
+  }
+
+  /* ── TUTORING ── */
+  #tutoring { background: var(--bg); }
+  .tutoring-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    align-items: start;
+  }
+  .tutoring-intro p {
+    font-size: 15px; color: var(--secondary); line-height: 1.75;
+    margin-bottom: 20px;
+  }
+  .tutoring-topics { display: flex; flex-direction: column; gap: 10px; }
+  .topic-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 8px; font-size: 14px; color: var(--body);
+  }
+  .topic-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .packages { display: flex; flex-direction: column; gap: 16px; }
+  .package-card {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 22px 24px;
+    transition: border-color 0.2s;
+  }
+  .package-card:hover { border-color: rgba(245,166,35,0.4); }
+  .package-card.featured { border-color: rgba(245,166,35,0.5); }
+  .package-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 10px;
+  }
+  .package-name { font-size: 15px; font-weight: 700; color: var(--headline); }
+  .package-sessions {
+    font-size: 11px; font-weight: 700; padding: 3px 8px;
+    border-radius: 4px; background: rgba(245,166,35,0.1);
+    color: var(--gold); border: 0.5px solid rgba(245,166,35,0.3);
+  }
+  .package-desc { font-size: 13px; color: var(--secondary); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--bg2); }
+  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+  .step { text-align: center; padding: 32px 24px; position: relative; }
+  .step:not(:last-child)::after {
+    content: '→';
+    position: absolute; right: -16px; top: 40px;
+    color: var(--muted); font-size: 18px;
+  }
+  .step-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .step-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--bg3); border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin: 0 auto 16px;
+  }
+  .step-title { font-size: 16px; font-weight: 700; color: var(--headline); margin-bottom: 8px; }
+  .step-desc { font-size: 13px; color: var(--secondary); line-height: 1.65; }
+
+  /* ── WORK ── */
+  #work { background: var(--bg); }
+  .work-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .work-card {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .work-card:hover { border-color: rgba(245,166,35,0.4); transform: translateY(-2px); }
+  .work-thumb {
+    width: 100%; height: 180px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; position: relative; overflow: hidden;
+  }
+  .work-thumb-label {
+    position: absolute; bottom: 12px; left: 12px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .work-thumb-img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .work-info { padding: 20px; }
+  .work-title { font-size: 15px; font-weight: 700; color: var(--headline); margin-bottom: 6px; }
+  .work-desc { font-size: 13px; color: var(--secondary); line-height: 1.6; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; align-items: center; }
+  .about-photo-wrap { position: relative; }
+  .about-photo {
+    width: 100%; border-radius: 16px;
+    object-fit: cover; object-position: top center;
+    aspect-ratio: 3/4;
+    border: 0.5px solid var(--border);
+  }
+  .about-photo-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--bg3); border-radius: 16px;
+    border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+  }
+  .about-content p {
+    font-size: 15px; color: var(--secondary); line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .about-content p strong { color: var(--headline); font-weight: 600; }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .skill-pill {
+    font-size: 12px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px;
+    background: rgba(245,166,35,0.08);
+    color: var(--gold); border: 0.5px solid rgba(245,166,35,0.25);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg); }
+  .contact-box {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 20px; padding: 60px;
+    text-align: center; max-width: 680px; margin: 0 auto;
+  }
+  .contact-h2 {
+    font-size: clamp(26px, 3vw, 36px); font-weight: 800;
+    color: var(--headline); letter-spacing: -0.8px; margin-bottom: 14px;
+  }
+  .contact-sub {
+    font-size: 15px; color: var(--secondary); line-height: 1.7;
+    margin-bottom: 36px;
+  }
+  .contact-ctas { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+  .contact-links { display: flex; justify-content: center; gap: 24px; }
+  .contact-link {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--headline); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 0.5px solid var(--border);
+    padding: 28px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo { font-size: 14px; font-weight: 700; color: var(--headline); }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--headline); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; padding: 100px 5% 60px; text-align: center; gap: 40px; }
+    .hero-photo-wrap { order: -1; }
+    .hero-photo-ring { width: 260px; height: 260px; }
+    .hero-photo { width: 230px; height: 230px; }
+    .hero-ctas { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-badge { display: none; }
+    .hero-sub { margin: 0 auto 36px; }
+    .tutoring-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .step:not(:last-child)::after { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-photo-placeholder { aspect-ratio: 1; }
+    .contact-box { padding: 40px 24px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Automate<span>WithSumit</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#tutoring">Tutoring</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://calendly.com/automatewithsumit" target="_blank" class="nav-cta">Book a free call</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding-top:120px; padding-bottom:80px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; max-width:1200px; margin:0 auto;">
+  <div>
+    <div class="hero-available">
+      <span class="available-dot"></span>
+      Available for new projects
+    </div>
+    <h1 class="hero-h1">
+      I turn your<br>
+      <span class="accent">manual work</span><br>
+      into automation.
+    </h1>
+    <p class="hero-sub">Excel reports, Power BI dashboards, VBA tools, and custom bots — built for HR teams, analysts, and businesses tired of doing the same thing twice.</p>
+    <div class="hero-ctas">
+      <a href="https://calendly.com/automatewithsumit" target="_blank" class="btn-primary">Book a free call →</a>
+      <a href="#work" class="btn-secondary">See my work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years in HR Analytics</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Core tools mastered</div>
+      </div>
+      <div>
+        <div class="stat-num">Mumbai</div>
+        <div class="stat-label">Based in India</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-photo-wrap">
+    <div class="hero-photo-ring">
+      <!-- REPLACE src with your actual hosted image URL -->
+      <img src="Sumit_SquareFormat.jpeg" alt="Sumit Sanyal" class="hero-photo">
+      <div class="hero-badge">
+        <div class="badge-icon">⚡</div>
+        <div>
+          <div class="badge-label">Specialty</div>
+          <div class="badge-value">Excel & Power BI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-tag">What I build</p>
+    <h2 class="section-h2">Services</h2>
+    <p class="section-sub">Project-based work — you describe the problem, I build the solution. Fixed scope, clear delivery.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(123,143,255,0.1);">📊</div>
+        <div class="service-title">Data Dashboards</div>
+        <div class="service-desc">Live, interactive dashboards that update automatically. No more Monday morning rebuilds — your data is always ready.</div>
+        <div class="service-tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Live data</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(245,166,35,0.1);">⚡</div>
+        <div class="service-title">Excel & Report Automation</div>
+        <div class="service-desc">That 3-hour monthly report? Automated in 10 minutes. Power Query, VBA, and Python scripts that do the repetitive work for you.</div>
+        <div class="service-tags">
+          <span class="tag">Power Query</span>
+          <span class="tag">VBA</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(0,204,102,0.1);">🤖</div>
+        <div class="service-title">Custom Bots & Tools</div>
+        <div class="service-desc">Automated Instagram posting, LinkedIn scheduling, report bots, and custom internal tools — built and deployed for your workflow.</div>
+        <div class="service-tags">
+          <span class="tag">Instagram</span>
+          <span class="tag">LinkedIn</span>
+          <span class="tag">Python bots</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(245,166,35,0.1);">📑</div>
+        <div class="service-title">HR Analytics & Reporting</div>
+        <div class="service-desc">Headcount dashboards, org charts, attrition reports, and Workday data pipelines — built specifically for HR and People teams.</div>
+        <div class="service-tags">
+          <span class="tag">Workday</span>
+          <span class="tag">HR data</span>
+          <span class="tag">Org charts</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TUTORING -->
+<section id="tutoring">
+  <div class="section-inner">
+    <p class="section-tag">Learn with me</p>
+    <h2 class="section-h2">1-on-1 Tutoring</h2>
+    <p class="section-sub">Learn at your pace, on your schedule. Live sessions tailored to your skill level and what you actually need at work.</p>
+    <div class="tutoring-grid">
+      <div>
+        <p style="font-size:15px; color:var(--secondary); line-height:1.75; margin-bottom:24px;">Whether you're starting from scratch or levelling up, I'll teach you the tools that actually matter in a data or business role — with real examples from HR, finance, and operations.</p>
+        <div class="tutoring-topics">
+          <div class="topic-item"><span class="topic-dot"></span>Excel — Formulas, sorting, filtering, pivot tables</div>
+          <div class="topic-item"><span class="topic-dot"></span>Excel Advanced — Array functions, XLOOKUP, dynamic arrays</div>
+          <div class="topic-item"><span class="topic-dot"></span>VBA — Macros, automation, custom tools</div>
+          <div class="topic-item"><span class="topic-dot"></span>Power Query — Data transformation, live connections</div>
+          <div class="topic-item"><span class="topic-dot"></span>Power BI — Dashboard building, DAX measures</div>
+          <div class="topic-item"><span class="topic-dot"></span>AI Automation — Using AI tools to work smarter</div>
+        </div>
+      </div>
+      <div class="packages">
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-name">Starter</div>
+            <div class="package-sessions">1 session</div>
+          </div>
+          <div class="package-desc">One focused session on any topic — formulas, pivot tables, Power Query basics. Great for solving a specific problem fast.</div>
+        </div>
+        <div class="package-card featured">
+          <div class="package-header">
+            <div class="package-name">Intermediate</div>
+            <div class="package-sessions">3 sessions</div>
+          </div>
+          <div class="package-desc">Deep dive into Power Query, Array functions, or VBA. Build something real by the end of the third session.</div>
+        </div>
+        <div class="package-card">
+          <div class="package-header">
+            <div class="package-name">Advanced</div>
+            <div class="package-sessions">5 sessions</div>
+          </div>
+          <div class="package-desc">End-to-end skill building — Power BI dashboards, AI automation, or a full workflow from raw data to published report.</div>
+        </div>
+        <a href="https://calendly.com/automatewithsumit" target="_blank" class="btn-primary" style="margin-top:8px; justify-content:center;">Book a tutoring session →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <p class="section-tag">The process</p>
+    <h2 class="section-h2">How it works</h2>
+    <p class="section-sub">Simple, fast, and focused on your outcome — not billable hours.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">💬</div>
+        <div class="step-title">Tell me your problem</div>
+        <div class="step-desc">Book a free 30-minute call. You describe what's eating your time — I ask the right questions and scope out the solution.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🔧</div>
+        <div class="step-title">I build it</div>
+        <div class="step-desc">Fixed scope, clear timeline. I build your dashboard, automation, or bot — and test it with your real data before delivery.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚀</div>
+        <div class="step-title">You save hours every week</div>
+        <div class="step-desc">Handover with documentation and a walkthrough. You own everything. I'm available for questions after delivery.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-inner">
+    <p class="section-tag">Portfolio</p>
+    <h2 class="section-h2">Selected work</h2>
+    <p class="section-sub">Real projects, real results. Screenshots and demos available on request.</p>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#0d1b2a,#1b2838);">
+          <!-- REPLACE with actual screenshot: <img src="your-powerbi-screenshot.png" class="work-thumb-img"> -->
+          <span>📊</span>
+          <div class="work-thumb-label">Power BI</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">HR Headcount Dashboard</div>
+          <div class="work-desc">Live headcount, attrition, and org structure dashboard — auto-refreshes from Workday. Used by leadership for monthly reviews.</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1a0a2e,#2d1b4e);">
+          <span>📑</span>
+          <div class="work-thumb-label">VBA Automation</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Org Chart Generator</div>
+          <div class="work-desc">One-click org chart generation from Workday export — builds formatted PowerPoint slides automatically. Saves 4 hours per cycle.</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#0a1a0a,#1a2e1a);">
+          <span>🤖</span>
+          <div class="work-thumb-label">Python Bot</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Instagram Content Bot</div>
+          <div class="work-desc">Fully automated Instagram Reels pipeline — generates shayari, creates cinematic video, posts twice daily without manual input.</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1a1a0a,#2e2e1a);">
+          <span>⚡</span>
+          <div class="work-thumb-label">Power Query</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Automated HR Report Pipeline</div>
+          <div class="work-desc">Monthly HR analytics report — previously 6 hours of manual work, now runs in 10 minutes with one click via Power Query.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-photo-wrap">
+        <!-- REPLACE src with your actual hosted image URL -->
+        <img src="Sumit_SquareFormat.jpeg" alt="Sumit Sanyal" class="about-photo">
+      </div>
+      <div class="about-content">
+        <p class="section-tag">About me</p>
+        <h2 class="section-h2" style="margin-bottom:24px;">Hi, I'm Sumit.</h2>
+        <p>I'm an <strong>HR Analytics specialist based in Mumbai</strong>, with 5+ years of experience turning messy data into clean, automated systems that actually get used.</p>
+        <p>I work with Excel, Power BI, Power Query, VBA, and Python every day — and I've built everything from live headcount dashboards to automated Instagram bots. If there's a repetitive task in your workflow, I've probably automated it.</p>
+        <p>Outside of client work, I run <strong>@AutomateWithSumit</strong> on LinkedIn — where I post daily tips on Excel, automation, and AI tools for data professionals.</p>
+        <p>I take on a small number of freelance projects at a time so I can give each one proper attention. If you have a problem that's eating your team's hours, let's talk.</p>
+        <div class="skills-list">
+          <span class="skill-pill">Excel</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Power Query</span>
+          <span class="skill-pill">VBA</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">Workday</span>
+          <span class="skill-pill">HR Analytics</span>
+          <span class="skill-pill">AI Automation</span>
+          <span class="skill-pill">DAX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-box">
+      <p class="section-tag" style="margin-bottom:12px;">Let's work together</p>
+      <h2 class="contact-h2">Got a project in mind?</h2>
+      <p class="contact-sub">Book a free 30-minute call — no commitment, no sales pitch. Just a conversation about your problem and whether I can help.</p>
+      <div class="contact-ctas">
+        <a href="https://calendly.com/automatewithsumit" target="_blank" class="btn-primary">Book a free call →</a>
+        <a href="mailto:sumitsanyal007@gmail.com" class="btn-secondary">Send an email</a>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/sumit-sanyal" target="_blank" class="contact-link">
+          <span>💼</span> LinkedIn
+        </a>
+        <a href="https://www.instagram.com/mere.alfaaz.aur.tum" target="_blank" class="contact-link">
+          <span>📸</span> Instagram
+        </a>
+        <a href="mailto:sumitsanyal007@gmail.com" class="contact-link">
+          <span>✉️</span> Email
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Automate<span>WithSumit</span></div>
+  <div class="footer-copy">© 2026 Sumit Sanyal · Mumbai, India</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

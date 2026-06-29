@@ -76,6 +76,11 @@
   .badge-label { font-size: 11px; color: var(--muted); }
   .badge-value { font-size: 13px; font-weight: 700; color: var(--headline); }
 
+  /* ── TICKER ── */
+  .ticker-wrap { background: #f5a623; padding: 8px 0; overflow: hidden; white-space: nowrap; border-top: 0.5px solid #0d0f12; }
+  .ticker-inner { display: inline-block; animation: ticker 22s linear infinite; font-size: 11px; font-weight: 800; color: #0d0f12; letter-spacing: 0.1em; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
   /* ── NUMBERS BAR ── */
   .numbers-bar { background: var(--bg2); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); padding: 32px 5%; }
   .numbers-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
@@ -254,15 +259,15 @@
 <div id="hero" class="hero-wrap">
   <div>
     <div class="hero-available"><span class="available-dot"></span>Available for new projects</div>
-    <h1 class="hero-h1">I turn your<br><span class="accent">manual work</span><br>into automation.</h1>
-    <p class="hero-sub">HR Tech & Automation Specialist with 10+ years of experience. I build Excel pipelines, Power BI dashboards, VBA tools, Workday integrations, and custom Python bots — eliminating the repetitive work that eats your team's hours.</p>
+    <h1 class="hero-h1">Stop doing manually<br><span class="accent">what automation</span><br>can do in seconds.</h1>
+    <p class="hero-sub">Excel pipelines, Power BI dashboards, Workday integrations and Python bots — built for HR teams and businesses who are done wasting hours on repetitive work.</p>
     <div class="hero-ctas">
       <a href="https://calendly.com/automatewithsumit" target="_blank" class="btn-primary">Book a free call →</a>
       <a href="#work" class="btn-secondary">See my work</a>
     </div>
     <div class="hero-stats">
       <div><div class="stat-num">10+</div><div class="stat-label">Years experience</div></div>
-      <div><div class="stat-num">100+</div><div class="stat-label">Hours automated annually</div></div>
+      <div><div class="stat-num">2,000+</div><div class="stat-label">Hours automated annually</div></div>
       <div><div class="stat-num">Mumbai</div><div class="stat-label">Based in India</div></div>
     </div>
   </div>
@@ -280,12 +285,17 @@
   </div>
 </div>
 
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <span class="ticker-inner">EXCEL AUTOMATION &nbsp;✦&nbsp; POWER BI DASHBOARDS &nbsp;✦&nbsp; WORKDAY PIPELINES &nbsp;✦&nbsp; VBA TOOLS &nbsp;✦&nbsp; PYTHON BOTS &nbsp;✦&nbsp; HR ANALYTICS &nbsp;✦&nbsp; ADVANCED EXCEL &nbsp;✦&nbsp; POWER QUERY &nbsp;✦&nbsp; CUSTOM AUTOMATION &nbsp;✦&nbsp; EXCEL AUTOMATION &nbsp;✦&nbsp; POWER BI DASHBOARDS &nbsp;✦&nbsp; WORKDAY PIPELINES &nbsp;✦&nbsp; VBA TOOLS &nbsp;✦&nbsp; PYTHON BOTS &nbsp;✦&nbsp; HR ANALYTICS &nbsp;✦&nbsp; ADVANCED EXCEL &nbsp;✦&nbsp; POWER QUERY &nbsp;✦&nbsp; CUSTOM AUTOMATION &nbsp;✦&nbsp;</span>
+</div>
+
 <!-- NUMBERS BAR -->
 <div class="numbers-bar">
   <div class="numbers-inner">
-    <div class="num-item"><div class="num-val">100+</div><div class="num-label">Annual manual hours eliminated</div></div>
+    <div class="num-item"><div class="num-val">2,000+</div><div class="num-label">Annual manual hours eliminated</div></div>
     <div class="num-item"><div class="num-val">3,600+</div><div class="num-label">Employee records automated</div></div>
-    <div class="num-item"><div class="num-val">30min→0</div><div class="num-label">Weekly reports fully automated</div></div>
+    <div class="num-item"><div class="num-val">4hrs→0</div><div class="num-label">Manual Excel reports fully automated</div></div>
     <div class="num-item"><div class="num-val">18+</div><div class="num-label">Vendor datasets integrated in one dashboard</div></div>
   </div>
 </div>
@@ -309,7 +319,7 @@
         <div class="service-icon" style="background:rgba(245,166,35,0.1);">⚡</div>
         <div class="service-title">Excel & Report Automation</div>
         <div class="service-desc">That 3-hour monthly report? Automated in minutes. Advanced Excel, Power Query, VBA macros, and Python scripts that do the repetitive work for you — forever.</div>
-        <div class="service-tags"><span class="tag">Advanced Excel</span><span class="tag">Power Query</span><span class="tag">VBA</span><span class="tag">Python</span></div>
+        <div class="service-tags"><span class="tag">Advanced Excel</span><span class="tag">Power Query</span><span class="tag">VBA</span><span class="tag">Google Sheets</span><span class="tag">Python</span></div>
       </div>
 
       <div class="service-card">
@@ -345,6 +355,7 @@
           <div class="topic-item"><span class="topic-dot"></span>Power Query — Data transformation, live connections, ETL</div>
           <div class="topic-item"><span class="topic-dot"></span>Power BI — Dashboard building, DAX measures, data modelling</div>
           <div class="topic-item"><span class="topic-dot"></span>Python for Data — Pandas, automation scripts, reporting pipelines</div>
+          <div class="topic-item"><span class="topic-dot"></span>Google Sheets — Formulas, scripts, automation, dashboards</div>
           <div class="topic-item"><span class="topic-dot"></span>AI Automation — Using AI tools to work 10x faster</div>
         </div>
       </div>
@@ -481,6 +492,7 @@
         </div>
         <div class="skills-list">
           <span class="skill-pill">Advanced Excel</span>
+          <span class="skill-pill">Google Sheets</span>
           <span class="skill-pill">Power BI</span>
           <span class="skill-pill">Power Query</span>
           <span class="skill-pill">VBA</span>
